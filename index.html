@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>טופס קליטת נתונים</title>
+    <!-- טעינת Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- טעינת גופן Heebo / Inter מ-Google Fonts לתצוגה נקייה בעברית -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- מעטפת ראשית -->
+    <div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+        
+        <!-- כותרת עליונה -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 text-white shadow-md mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">קליטת נתונים למערכת</h1>
+            <p class="text-slate-500 mt-1.5 text-sm sm:text-base">הזן את הפרטים בטופס מטה והם יישמרו ויוצגו בזמן אמת</p>
+        </header>
+
+        <!-- אזור התראות ומשוב חזותי -->
+        <div id="status-banner" class="hidden mb-6 p-4 rounded-xl border text-sm font-medium flex items-center justify-between transition-all duration-300 shadow-sm" role="alert">
+            <div class="flex items-center gap-3">
+                <span id="status-icon"></span>
+                <span id="status-text"></span>
+            </div>
+            <button type="button" id="close-banner-btn" class="text-current opacity-70 hover:opacity-100 p-1 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- כרטיס טופס קליטת הנתונים -->
+        <main class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 mb-8">
+            <form id="intake-form" class="space-y-5">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- שדה שם מלא -->
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            שם מלא <span class="text-rose-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            required 
+                            placeholder="לדוגמה: ישראל ישראלי"
+                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition"
+                        >
+                    </div>
+
+                    <!-- שדה אימייל או טלפון -->
+                    <div>
+                        <label for="contact" class="block text-sm font-medium text-slate-700 mb-1.5">
+                            אימייל או טלפון <span class="text-rose-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="contact" 
+                            name="contact" 
+                            required 
+                            placeholder="name@example.com / 050-0000000"
+                            class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition"
+                        >
+                    </div>
+                </div>
+
+                <!-- שדה הערות / הודעה -->
+                <div>
+                    <label for="notes" class="block text-sm font-medium text-slate-700 mb-1.5">
+                        הערות / הודעה
+                    </label>
+                    <textarea 
+                        id="notes" 
+                        name="notes" 
+                        rows="3" 
+                        placeholder="הוסף פרטים נוספים או הערה כאן..."
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- כפתור שליחה -->
+                <div class="pt-2 flex items-center justify-between gap-4">
+                    <span id="connection-status" class="inline-flex items-center gap-2 text-xs text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="connection-dot"></span>
+                        <span id="connection-text">מתחבר למסד הנתונים...</span>
+                    </span>
+
+                    <button 
+                        type="submit" 
+                        id="submit-btn"
+                        disabled
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+                    >
+                        <svg id="submit-spinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span id="submit-btn-text">שמור נתונים</span>
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <!-- אזור הצגת הרשומות השמורות -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <div class="flex items-center gap-2.5">
+                    <h2 class="text-base sm:text-lg font-semibold text-slate-800">רשומות שהתקבלו</h2>
+                    <span id="records-count" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">
+                        0
+                    </span>
+                </div>
+                <span class="text-xs text-slate-400">מתעדכן בזמן אמת</span>
+            </div>
+
+            <!-- מצב טעינה ראשוני -->
+            <div id="loading-state" class="p-10 text-center text-slate-400">
+                <svg class="animate-spin h-7 w-7 mx-auto mb-3 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-sm">טוען נתונים מהשרת...</p>
+            </div>
+
+            <!-- מצב רשימה ריקה -->
+            <div id="empty-state" class="hidden p-12 text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 text-slate-400 mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                </div>
+                <h3 class="text-sm font-medium text-slate-700">אין עדיין רשומות להצגה</h3>
+                <p class="text-xs text-slate-400 mt-1">מלא את הטופס למעלה כדי להוסיף את הרשומה הראשונה.</p>
+            </div>
+
+            <!-- רשימת הרשומות -->
+            <div id="records-list" class="hidden divide-y divide-slate-100">
+                <!-- רשומות יוזרקו לכאן דינמית -->
+            </div>
+        </section>
+
+    </div>
+
+    <!-- מודאל אישור מחיקה מותאם אישית (ללא שימוש ב-confirm של הדפדפן) -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 text-center">
+            <!-- רקע כהה -->
+            <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+
+            <!-- תוכן המודאל -->
+            <div class="relative inline-block bg-white rounded-2xl text-right overflow-hidden shadow-xl transform transition-all max-w-sm w-full p-6 border border-slate-100">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="flex-shrink-0 flex items-center justify-center h-10 w-10 rounded-full bg-rose-100 text-rose-600">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900" id="modal-title">מחיקת רשומה</h3>
+                </div>
+                <p class="text-sm text-slate-500 mb-6">
+                    האם אתה בטוח שברצונך למחוק את הרשומה של <strong id="modal-record-name" class="text-slate-700"></strong>? פעולה זו אינה ניתנת לביטול.
+                </p>
+                <div class="flex items-center justify-end gap-3">
+                    <button type="button" id="cancel-delete-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                        ביטול
+                    </button>
+                    <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition cursor-pointer">
+                        כן, מחק
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- לוגיקת Firebase וניהול הממשק -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // משתני סביבה גלובליים
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        // רכיבי DOM
+        const form = document.getElementById('intake-form');
+        const fullNameInput = document.getElementById('fullName');
+        const contactInput = document.getElementById('contact');
+        const notesInput = document.getElementById('notes');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+
+        const statusBanner = document.getElementById('status-banner');
+        const statusIcon = document.getElementById('status-icon');
+        const statusText = document.getElementById('status-text');
+        const closeBannerBtn = document.getElementById('close-banner-btn');
+
+        const connectionDot = document.getElementById('connection-dot');
+        const connectionText = document.getElementById('connection-text');
+
+        const recordsList = document.getElementById('records-list');
+        const recordsCount = document.getElementById('records-count');
+        const loadingState = document.getElementById('loading-state');
+        const emptyState = document.getElementById('empty-state');
+
+        // רכיבי מודאל מחיקה
+        const deleteModal = document.getElementById('delete-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalRecordName = document.getElementById('modal-record-name');
+        const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+        const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let recordIdToDelete = null;
+        let bannerTimeout = null;
+
+        // הצגת הודעת משוב למשתמש (הצלחה או שגיאה)
+        function showBanner(type, message) {
+            if (bannerTimeout) clearTimeout(bannerTimeout);
+
+            statusBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
+
+            if (type === 'success') {
+                statusBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                statusIcon.innerHTML = `<svg class="h-5 w-5 text-emerald-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
+            } else {
+                statusBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                statusIcon.innerHTML = `<svg class="h-5 w-5 text-rose-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>`;
+            }
+
+            statusText.textContent = message;
+
+            bannerTimeout = setTimeout(() => {
+                statusBanner.classList.add('hidden');
+            }, 5000);
+        }
+
+        closeBannerBtn.addEventListener('click', () => {
+            statusBanner.classList.add('hidden');
+        });
+
+        // מניעת הזרקת קוד (XSS) בעת הצגת טקסט מהמשתמש
+        function escapeHTML(str) {
+            if (!str) return '';
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // עיצוב תאריך ושעה בעברית
+        function formatTimestamp(isoString) {
+            if (!isoString) return '';
+            try {
+                const date = new Date(isoString);
+                return new Intl.DateTimeFormat('he-IL', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(date);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        // פתיחת מודאל מחיקה
+        function openDeleteModal(id, name) {
+            recordIdToDelete = id;
+            modalRecordName.textContent = name;
+            deleteModal.classList.remove('hidden');
+        }
+
+        // סגירת מודאל מחיקה
+        function closeDeleteModal() {
+            recordIdToDelete = null;
+            deleteModal.classList.add('hidden');
+        }
+
+        cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+        modalBackdrop.addEventListener('click', closeDeleteModal);
+
+        // אישור מחיקה בפועל מ-Firestore
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!recordIdToDelete || !currentUser || !db) return;
+
+            const id = recordIdToDelete;
+            closeDeleteModal();
+
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'submissions', id);
+                await deleteDoc(docRef);
+                showBanner('success', 'הרשומה נמחקה בהצלחה.');
+            } catch (error) {
+                console.error('Error deleting document:', error);
+                showBanner('error', 'אירעה שגיאה בעת מחיקת הרשומה. נסה שוב.');
+            }
+        });
+
+        // רינדור הרשומות למסך
+        function renderRecords(records) {
+            loadingState.classList.add('hidden');
+            recordsCount.textContent = records.length;
+
+            if (records.length === 0) {
+                recordsList.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            recordsList.classList.remove('hidden');
+            recordsList.innerHTML = '';
+
+            // מיון הרשומות בזיכרון מהחדשה לישנה
+            records.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+            records.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = 'p-5 sm:px-6 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+                const notesHtml = item.notes 
+                    ? `<p class="text-sm text-slate-600 mt-1.5 bg-slate-100/70 rounded-lg px-3 py-2 border border-slate-200/50">${escapeHTML(item.notes)}</p>` 
+                    : '';
+
+                row.innerHTML = `
+                    <div class="space-y-1 flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-semibold text-slate-900 text-base">${escapeHTML(item.fullName)}</span>
+                            <span class="text-xs text-slate-400">•</span>
+                            <span class="text-sm text-indigo-600 font-medium dir-ltr">${escapeHTML(item.contact)}</span>
+                        </div>
+                        ${notesHtml}
+                        <div class="text-xs text-slate-400 pt-1">
+                            נשמר בתאריך: ${formatTimestamp(item.createdAt)}
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end shrink-0">
+                        <button 
+                            type="button" 
+                            class="delete-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition cursor-pointer"
+                            title="מחק רשומה"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>מחק</span>
+                        </button>
+                    </div>
+                `;
+
+                const deleteBtn = row.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', () => openDeleteModal(item.id, item.fullName));
+
+                recordsList.appendChild(row);
+            });
+        }
+
+        // האזנה בזמן אמת לאוסף הנתונים ב-Firestore
+        function subscribeToSubmissions() {
+            if (!currentUser || !db) return;
+
+            const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'submissions');
+
+            onSnapshot(submissionsCol, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({
+                        id: docSnap.id,
+                        ...docSnap.data()
+                    });
+                });
+                renderRecords(items);
+            }, (error) => {
+                console.error('Firestore snapshot error:', error);
+                loadingState.classList.add('hidden');
+                showBanner('error', 'שגיאה בטעינת הנתונים בזמן אמת.');
+            });
+        }
+
+        // שליחת הטופס ושמירה ל-Firestore
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!currentUser || !db) {
+                showBanner('error', 'החיבור למסד הנתונים טרם הושלם. אנא המתן רגע.');
+                return;
+            }
+
+            const fullName = fullNameInput.value.trim();
+            const contact = contactInput.value.trim();
+            const notes = notesInput.value.trim();
+
+            if (!fullName || !contact) {
+                showBanner('error', 'אנא מלא את כל שדות החובה.');
+                return;
+            }
+
+            // מצב טעינה בכפתור השליחה
+            submitBtn.disabled = true;
+            submitSpinner.classList.remove('hidden');
+            submitBtnText.textContent = 'שומר נתונים...';
+
+            try {
+                const submissionsCol = collection(db, 'artifacts', appId, 'public', 'data', 'submissions');
+                const now = new Date();
+
+                await addDoc(submissionsCol, {
+                    fullName,
+                    contact,
+                    notes,
+                    createdAt: now.toISOString(),
+                    createdAtMs: now.getTime(),
+                    createdBy: currentUser.uid
+                });
+
+                // איפוס הטופס והצגת הודעת הצלחה
+                form.reset();
+                showBanner('success', 'הנתונים נשמרו בהצלחה במסד הנתונים!');
+            } catch (error) {
+                console.error('Error saving document:', error);
+                showBanner('error', 'אירעה שגיאה בשמירת הנתונים. אנא נסה שוב.');
+            } finally {
+                submitBtn.disabled = false;
+                submitSpinner.classList.add('hidden');
+                submitBtnText.textContent = 'שמור נתונים';
+            }
+        });
+
+        // אתחול Firebase ואימות משתמש (חובה לפני ביצוע שאילתות)
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                connectionDot.classList.replace('bg-amber-400', 'bg-rose-500');
+                connectionDot.classList.remove('animate-pulse');
+                connectionText.textContent = 'חסרות הגדרות חיבור למסד הנתונים';
+                loadingState.classList.add('hidden');
+                showBanner('error', 'לא נמצאה תצורת Firebase בסביבה זו.');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                // ביצוע אימות תחילה
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUser = user;
+                        connectionDot.classList.replace('bg-amber-400', 'bg-emerald-500');
+                        connectionDot.classList.remove('animate-pulse');
+                        connectionText.textContent = 'מחובר למסד הנתונים';
+                        submitBtn.disabled = false;
+
+                        subscribeToSubmissions();
+                    }
+                });
+            } catch (error) {
+                console.error('Firebase initialization error:', error);
+                connectionDot.classList.replace('bg-amber-400', 'bg-rose-500');
+                connectionDot.classList.remove('animate-pulse');
+                connectionText.textContent = 'שגיאת התחברות';
+                loadingState.classList.add('hidden');
+                showBanner('error', 'לא ניתן להתחבר למסד הנתונים כרגע.');
+            }
+        }
+
+        // הפעלה בטעינת הדף
+        initFirebase();
+    </script>
+</body>
+</html>
